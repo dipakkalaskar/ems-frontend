@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react'
 import { listEmployees } from '../services/EmployeeService'
-
+import { useNavigate } from 'react-router-dom';
 const ListEmployee = () => {
     // const dummyData = [
     //     {
@@ -18,6 +18,7 @@ const ListEmployee = () => {
     // ]
 
     const [employees, setEmployees] = useState([]);
+    const navigator = useNavigate();
 
     useEffect(() => {
       listEmployees()
@@ -29,12 +30,18 @@ const ListEmployee = () => {
         });
     }, []);
     
-
+    function addNewEmployee(){
+      navigator('/add-employee')
+    }
+    function updateEmployee(id){
+      navigator(`/edit-employee/${id}`)
+    }
 
 
   return (
     <div className='container'>
       <h2 className='text-center'>List Of Employees</h2>
+      <button className='btn btn-primary' onClick={addNewEmployee}>Add Employee</button>
       <table className='table'>
         <thead>
         <tr>
@@ -42,6 +49,7 @@ const ListEmployee = () => {
             <th>First Name</th>
             <th>Last Name</th>
             <th>Email</th>
+            <th>Actions</th>
         </tr>
         </thead>
         <tbody>
@@ -52,6 +60,9 @@ const ListEmployee = () => {
                         <td>{employee.firstName}</td>
                         <td>{employee.lastName}</td>
                         <td>{employee.email}</td>
+                        <td>
+                          <button className='btn btn-info' onClick={() => updateEmployee(employee.id)}>Update</button>
+                        </td>
                     </tr>
                 )
             }
